@@ -647,3 +647,42 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
     transform: scale(1.035);
   }
 }
+
+#home .portrait-group {
+  grid-area: portrait;
+  position: relative;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 440px);
+  min-width: 0;
+}
+#home .portrait-group .auto-hero__portrait { width: 100%; margin: 0; }
+.portrait-badges {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.portrait-badges span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid #c9b89970;
+  border-radius: 999px;
+  background: #201f1b;
+  color: #e4cda8;
+  font: 600 .75rem/1.3 var(--body);
+}
+.hero-studio-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #e4cda8;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 760px) {
+  #home .portrait-group { width: min(85%, 360px); }
+}

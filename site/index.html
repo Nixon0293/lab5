@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="studio.css?v=20261116">
 <link rel="stylesheet" href="refined.css?v=studio-nav4">
   <link rel="stylesheet" href="home-finish.css?v=achievement-grid4">
-  <link rel="stylesheet" href="automotive.css?v=haval-zoom">
+  <link rel="stylesheet" href="automotive.css?v=portrait-badges">
   <script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script>
 </head>
 <body class="automotive">
@@ -67,16 +67,21 @@
     <section class="auto-hero" id="home" data-theme="dark">
       <div class="auto-hero__photo"></div>
       <div class="auto-hero__copy">
-        <p class="auto-kicker">Подбор и привоз авто · Минск</p>
         <h1>Дмитрий <em>Некрашевич</em></h1>
         <p>Помогаю выбрать автомобиль под ваш бюджет. Проверяю машину и документы, организую доставку и сопровождаю сделку до передачи ключей.</p>
         <div class="auto-actions">
           <a class="auto-button" href="https://t.me/dmittrixx">Обсудить подбор ↗</a>
-          <a class="auto-button auto-button--outline" href="#configurator">Выбрать цвет в 3D ↓</a>
+          <a class="hero-studio-link" href="#configurator">Выбрать цвет в 3D ↓</a>
         </div>
       </div>
-      <div class="auto-hero__portrait">
+      <div class="portrait-group">
+        <div class="portrait-badges">
+          <span><svg aria-hidden="true" width="14" height="16" viewBox="0 0 16 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 18s6-6.8 6-11A6 6 0 0 0 2 7c0 4.2 6 11 6 11Z"/><circle cx="8" cy="7" r="2"/></svg>Минск</span>
+          <span>Подбор авто под ключ</span>
+        </div>
+        <div class="auto-hero__portrait">
           <img class="auto-portrait" src="img/photo.jpg" alt="Дмитрий Некрашевич" width="400" height="400" fetchpriority="high">
+        </div>
       </div>
       <a class="auto-scroll" href="#porsche-reveal" aria-label="К истории Porsche">↓</a>
     </section>
@@ -91,7 +96,7 @@
         </div>
         <div class="porsche-reveal__copy">
           <h2 id="reveal-title">Подбор цвета <em>в 3D</em></h2>
-          <a class="auto-button auto-button--outline" href="#configurator">Перейти к Carrera GT в 3D ↓</a>
+          <a class="hero-studio-link" href="#configurator">Перейти к Carrera GT в 3D ↓</a>
         </div>
       </div>
     </section>
