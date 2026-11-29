@@ -272,7 +272,7 @@
 .automotive #cars { overflow: clip; }
 .automotive #cars .section-head__title { max-width: 24ch; }
 .automotive #cars .gallery-window { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-color: #c9b899 #ffffff13; }
-.automotive #cars .gallery { display: flex; gap: 12px; }
+.automotive #cars .gallery { display: flex; gap: 12px; margin-top: 0; }
 .automotive #cars .gallery .shot { flex: 0 0 min(88%, 680px); scroll-snap-align: start; }
 .automotive #cars .gallery .shot__frame { display: block; border-radius: 18px; box-shadow: none; }
 .automotive #cars .gallery .shot__frame::after { background: linear-gradient(0deg, #101110b5, transparent 48%); }
@@ -481,7 +481,6 @@
 .automotive #cars .gallery .model-preview { flex-basis: min(86%, 375px); min-width: 0; }
 .model-preview__photo { position: relative; display: block; aspect-ratio: 16 / 9; background: #22231f; }
 .model-preview__photo img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.model-preview__photo span { position: absolute; right: 8px; bottom: 8px; padding: 7px 10px; background: #c9b899; color: #141512; }
 .model-preview__meta { color: #cbbfae; margin-top: 11px; font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; }
 .model-preview h3 { font: 400 clamp(25px, 3vw, 38px)/1.1 var(--auto-serif); margin: 6px 0 12px; }
 .model-preview__price { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid #ffffff26; font-size: .8rem; }
@@ -539,11 +538,17 @@
   transform-origin: var(--car-origin, 50% 50%);
 }
 .model-preview:nth-child(1) { --car-crop: 50% 80%; --car-scale: 1.12; }
-.model-preview:nth-child(2) .model-preview__photo img { object-fit: contain; }
+/* The label is baked into the transparent image, outside the car silhouette. */
+.model-preview__photo .model-preview__haval {
+  position: absolute;
+  top: 50%;
+  height: auto;
+  transform: translateY(-50%);
+  clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%, 0 25%, 26% 25%);
+}
 .model-preview:nth-child(3) { --car-crop: 50% 72%; --car-scale: 1.12; }
 .model-preview:nth-child(4) { --car-crop: 50% 54%; --car-scale: 1.36; }
 .model-preview:nth-child(5) { --car-crop: 50% 58%; --car-scale: 1.38; --car-origin: 78% 58%; }
-.model-preview__photo span { z-index: 1; }
 @media (max-width: 960px) {
   .automotive #cars .gallery .model-preview { flex-basis: calc((100% - 12px) / 2); }
 }
@@ -618,3 +623,9 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
   .automotive .auto-studio__viewer { padding-top: 160px; }
   .automotive .gt-details .gt-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.model-preview__digit { font-family: "Times New Roman", serif; }
+.model-preview__photo { border-radius: 12px; }
+.model-preview__photo:focus-visible { outline: 2px solid #e4cda8; outline-offset: -3px; }
+.automotive #cars .gallery-controls { margin-bottom: 0; }
+.automotive #cars .gallery-window { margin-top: clamp(14px, 2vw, 28px); }
