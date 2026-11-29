@@ -302,9 +302,9 @@
 }
 .automotive .journey-heading h2 em { font-style: italic; }
 .automotive .section-head__lead { line-height: 1.65; }
-.auto-film { background: #121310; color: #f4eee4; padding-block: var(--section-space); }
+.auto-film { background: var(--portfolio-surface); color: #f4eee4; padding-block: 0 clamp(12px, 2vw, 24px); }
 .auto-film__inner { width: var(--wrap); margin-inline: auto; }
-.auto-film h2 { font-size: clamp(35px, 6vw, 78px); margin: 0 0 22px; }
+.auto-film h2 { font-size: clamp(23px, 2.7vw, 38px); margin: 0 0 14px; }
 .auto-film__player { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 18px; background: #080908; }
 .auto-film a { display: inline-block; margin-top: 14px; color: #e4cda8; text-decoration: underline; text-underline-offset: 4px; }
 
@@ -474,7 +474,7 @@
 .automotive #achievements { min-height: auto; }
 .automotive #achievements :is(.section-head__title,.section-head__num,.section-head__lead,.word--accent .char) { color: #f5efe6; }
 .automotive #achievements .card { background: #1c1e1a; }
-.automotive .visit-actions { padding-block: var(--section-space); }
+.automotive .visit-actions { background: var(--portfolio-surface); padding-block: var(--section-space); }
 .automotive #calc .request-form { margin-block: 0; padding: clamp(16px, 2.3vw, 28px); gap: 14px; }
 .automotive #calc .request-form .form-note { margin-block: 0; }
 
