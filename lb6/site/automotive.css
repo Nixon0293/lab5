@@ -7,7 +7,7 @@
 .auto-hero h1,.auto-config h2,.auto-profile h2 { font-family: var(--auto-serif); font-weight: 400; }
 .auto-hero h1 { font-size: clamp(47px,8.1vw,120px); line-height: .95; letter-spacing: -.06em; margin: 22px 0 26px; }
 .auto-hero h1 em { display: block; }
-.auto-hero em,.auto-config em { color: #e4cda8; }
+.auto-hero em,.auto-config em,.auto-film h2 em { color: #e4cda8; }
 .auto-hero__copy > p:not(.auto-kicker) { max-width: 46ch; margin-inline: auto; line-height: 1.65; color: #e9e0d2; }
 .auto-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
 .auto-button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border: 1px solid #eee3d3; border-radius: 30px; padding: 9px 19px; background: #eee3d3; color: #181715; font: 700 .85rem var(--body); }
