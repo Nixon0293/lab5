@@ -638,3 +638,12 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
   transform: none;
   width: 94%;
 }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .automotive #cars .gallery .model-preview__photo .model-preview__haval {
+    transition: transform 280ms ease-out;
+    transform-origin: center;
+  }
+  .automotive #cars .gallery .model-preview:hover .model-preview__photo .model-preview__haval {
+    transform: scale(1.035);
+  }
+}
