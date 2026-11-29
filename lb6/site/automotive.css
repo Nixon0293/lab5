@@ -707,3 +707,30 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 .paint-button__swatches i:nth-child(3) { background: #728bbb; }
 .auto-button.paint-button:hover,
 .auto-button.paint-button:focus-visible { background: #373129; border-color: #e4cda8; color: #fff; }
+
+@media (min-width: 1000px) {
+  .automotive :is(#achievements, #tech) .section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, 31%);
+    column-gap: clamp(24px, 5vw, 76px);
+    row-gap: 12px;
+    align-items: end;
+  }
+
+  .automotive :is(#achievements, #tech) .section-head__num { grid-area: 1 / 1; }
+  .automotive :is(#achievements, #tech) .section-head__title {
+    grid-area: 2 / 1;
+    margin: 0;
+  }
+  .automotive :is(#achievements, #tech) .section-head__lead {
+    grid-area: 2 / 2;
+    margin: 0;
+    max-width: none;
+    padding-top: 12px;
+    border-top: 1px solid #c9b89966;
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+  }
+
+  .automotive #tech .section-head__title { grid-column: 1 / -1; }
+  .automotive #tech .section-head__lead { grid-area: 1 / 2; }
+}
