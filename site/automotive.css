@@ -688,3 +688,22 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 
 .automotive :is(#visit-title, .methodology > h2, .page-cta h2) { font-family: var(--auto-serif); font-weight: 400; text-transform: none; }
 .automotive #achievements .card__title, .automotive #tech .tcard__text h3 { text-transform: none; font-weight: 700; overflow-wrap: anywhere; }
+
+.auto-button.paint-button {
+  gap: 9px;
+  border-color: #c9b8999c;
+  background: #201f1b;
+  color: #f5efe6;
+  text-decoration: none;
+}
+.paint-button__swatches { display: inline-flex; gap: 3px; }
+.paint-button__swatches i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c2c4c8;
+}
+.paint-button__swatches i:nth-child(2) { background: #b86f80; }
+.paint-button__swatches i:nth-child(3) { background: #728bbb; }
+.auto-button.paint-button:hover,
+.auto-button.paint-button:focus-visible { background: #373129; border-color: #e4cda8; color: #fff; }
