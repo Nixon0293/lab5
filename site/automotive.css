@@ -541,9 +541,9 @@
 /* The label is baked into the transparent image, outside the car silhouette. */
 .model-preview__photo .model-preview__haval {
   position: absolute;
-  top: 50%;
+  inset: 0;
+  margin: auto;
   height: auto;
-  transform: translateY(-50%);
   clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%, 0 25%, 26% 25%);
 }
 .model-preview:nth-child(3) { --car-crop: 50% 72%; --car-scale: 1.12; }
@@ -629,3 +629,12 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 .model-preview__photo:focus-visible { outline: 2px solid #e4cda8; outline-offset: -3px; }
 .automotive #cars .gallery-controls { margin-bottom: 0; }
 .automotive #cars .gallery-window { margin-top: clamp(14px, 2vw, 28px); }
+
+.model-preview__photo:has(.model-preview__haval) {
+  background: radial-gradient(ellipse at 54% 80%, #afa69b, transparent 55%),
+              linear-gradient(175deg, #454c50, #777d7d 61%, #948f87 62%, #6f706d);
+}
+.automotive #cars .gallery .model-preview__photo .model-preview__haval {
+  transform: none;
+  width: 94%;
+}
