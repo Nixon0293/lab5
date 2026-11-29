@@ -732,12 +732,12 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 .automotive #achievements .card__media { justify-content: flex-end; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .automotive.js :is(#achievements, #tech) .section-head.reveal {
+  .js .automotive :is(#achievements, #tech) .section-head.reveal {
     translate: 0 7px;
     rotate: none;
     transition: opacity .38s ease-out, translate .38s ease-out;
   }
-  .automotive.js :is(#achievements, #tech) .section-head.reveal.is-in {
+  .js .automotive :is(#achievements, #tech) .section-head.reveal.is-in {
     translate: 0 0;
   }
 }
