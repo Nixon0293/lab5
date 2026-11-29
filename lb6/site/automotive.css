@@ -709,6 +709,8 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 .auto-button.paint-button:focus-visible { background: #373129; border-color: #e4cda8; color: #fff; }
 
 .automotive :is(#achievements, #tech) {
+  background: var(--portfolio-surface);
+  box-shadow: none;
   padding-block: clamp(24px, 3.2vw, 46px);
 }
 .automotive :is(#achievements, #tech) .section-head {
@@ -726,3 +728,5 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
   margin: 0;
   font-size: clamp(.92rem, 1.2vw, 1.08rem);
 }
+
+.automotive #achievements .card__media { justify-content: flex-end; }
