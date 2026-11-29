@@ -713,9 +713,12 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 }
 .automotive :is(#achievements, #tech) .section-head {
   margin-bottom: clamp(16px, 2vw, 26px);
+  padding-top: 14px;
+  background: linear-gradient(#c9b899, #c9b899) left top / 36px 2px no-repeat;
 }
 .automotive :is(#achievements, #tech) .section-head__title {
-  margin: 8px 0;
+  max-width: none;
+  margin: 0 0 8px;
   font-size: clamp(30px, 4.5vw, 64px);
 }
 .automotive :is(#achievements, #tech) .section-head__lead {
