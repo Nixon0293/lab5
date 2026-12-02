@@ -735,3 +735,13 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
     translate: 0 0;
   }
 }
+
+.automotive #tech {
+  background: linear-gradient(
+    to bottom,
+    var(--portfolio-surface),
+    #34322d clamp(88px, 12vw, 170px),
+    #34322d calc(100% - clamp(56px, 8vw, 112px)),
+    var(--portfolio-surface)
+  );
+}
