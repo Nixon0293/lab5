@@ -737,6 +737,7 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 }
 
 .automotive #tech {
+  border-radius: 0;
   background: linear-gradient(
     to bottom,
     var(--portfolio-surface),
