@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="studio.css?v=20261116">
 <link rel="stylesheet" href="refined.css?v=studio-nav4">
   <link rel="stylesheet" href="home-finish.css?v=achievement-grid4">
-  <link rel="stylesheet" href="automotive.css?v=film-accent">
+  <link rel="stylesheet" href="automotive.css?v=responsive-studio">
   <script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script>
 </head>
 <body class="automotive">
@@ -110,11 +110,6 @@
       <div class="auto-config-layout auto-studio">
       <div>
       <div class="auto-studio__viewer">
-        <div class="auto-stage" id="car-stage">
-
-          <button class="auto-button auto-start" id="start-3d" type="button" hidden>Повторить загрузку</button>
-          <p id="car-status" role="status">Подготовка 3D-модели…</p>
-        </div>
         <aside class="gt-details" aria-label="Характеристики Porsche Carrera GT">
           <h3>Характеристики</h3>
           <dl class="gt-specs">
@@ -125,6 +120,11 @@
           </dl>
           <a href="https://newsroom.porsche.com/pdf/17da8703-0d52-4ab7-8630-6e98ff05c194?print=">Данные Porsche ↗</a>
         </aside>
+        <div class="auto-stage" id="car-stage">
+
+          <button class="auto-button auto-start" id="start-3d" type="button" hidden>Повторить загрузку</button>
+          <p id="car-status" role="status">Подготовка 3D-модели…</p>
+        </div>
         <div class="auto-controls">
           <fieldset disabled id="paint-options">
             <legend>Цвет кузова</legend>

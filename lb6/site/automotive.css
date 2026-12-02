@@ -28,11 +28,11 @@
 .auto-controls fieldset { border: 0; padding: 0; margin: 0; }
 .auto-controls legend { padding: 0; margin-bottom: 8px; font-size: .8rem; }
 .auto-swatches,.auto-angles { display: flex; gap: 8px; flex-wrap: wrap; }
-.auto-swatches label { position: relative; display: grid; place-items: center; width: 40px; height: 40px; }
+.auto-swatches label { position: relative; display: grid; place-items: center; width: 44px; height: 44px; }
 .auto-swatches input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .auto-swatches label > span:first-of-type { width: 30px; height: 30px; border: 1px solid #ffffff49; border-radius: 50%; background: var(--paint); }
 .auto-swatches input:is(:checked,:focus-visible) + span { outline: 2px solid #e4cda8; outline-offset: 3px; }
-.auto-angles button { padding: 7px 11px; background: transparent; color: #f5efe6; border: 1px solid #ffffff36; border-radius: 20px; }
+.auto-angles button { min-height: 44px; padding: 7px 11px; background: transparent; color: #f5efe6; border: 1px solid #ffffff36; border-radius: 20px; }
 .auto-angles button:disabled,.auto-controls fieldset:disabled { opacity: .55; }
 .auto-credit { font-size: .75rem; margin-top: 12px; color: #c5bfb4; }
 .auto-credit a,.auto-profile a { text-decoration: underline; text-underline-offset: 4px; color: #e4cda8; }
@@ -601,13 +601,9 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 }
 
 .automotive .auto-config-layout.auto-studio { display: block; }
-.automotive .auto-studio__viewer { position: relative; min-width: 0; padding-top: 112px; }
+.automotive .auto-studio__viewer { position: relative; min-width: 0; }
 .automotive .auto-config-layout .gt-details {
-  position: absolute;
-  z-index: 2;
-  inset: 0 0 auto;
-  padding: 16px clamp(14px, 3vw, 34px);
-  pointer-events: none;
+  padding: 16px clamp(14px, 3vw, 34px) 8px;
 }
 .automotive .gt-details h3 { font-size: 1rem; margin: 0 0 8px; }
 .automotive .gt-details .gt-specs {
@@ -618,9 +614,7 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 }
 .automotive .gt-details :is(dt, dd) { margin: 0; }
 .automotive .gt-details dd { font-size: 1rem; }
-.automotive .gt-details a { pointer-events: auto; }
 @media (max-width: 560px) {
-  .automotive .auto-studio__viewer { padding-top: 160px; }
   .automotive .gt-details .gt-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
