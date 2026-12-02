@@ -563,7 +563,7 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
   width: 100%;
   padding-inline: calc((100% - var(--wrap)) / 2);
 }
-.automotive :is(#configurator, #tech, #cars, #roadshow, #roadshow .roadshow__sticky) {
+.automotive :is(#configurator, #cars, #roadshow, #roadshow .roadshow__sticky) {
   background: var(--portfolio-surface);
   border-radius: 0;
 }
