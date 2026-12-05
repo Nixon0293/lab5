@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="studio.css?v=20261116">
 <link rel="stylesheet" href="refined.css?v=studio-nav4">
   <link rel="stylesheet" href="home-finish.css?v=achievement-grid4">
-  <link rel="stylesheet" href="automotive.css?v=responsive-pass">
+  <link rel="stylesheet" href="automotive.css?v=feedback-form">
   <script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script>
 </head>
 <body class="automotive">
@@ -456,6 +456,12 @@
             <span>Телефон</span><strong>+375 (29) 113-85-97</strong><b aria-hidden="true">↗</b>
           </a>
         </div>
+        <form class="feedback-form" id="feedback-form" method="post" aria-labelledby="feedback-title">
+          <h3 id="feedback-title">Отзыв о сайте</h3>
+          <label>Имя <span>(необязательно)</span><input name="name" autocomplete="given-name" maxlength="80"></label>
+          <label>Отзыв<textarea name="message" rows="4" required maxlength="2000"></textarea></label>
+          <button class="auto-button" type="submit">Открыть письмо с отзывом</button>
+        </form>
       </div>
 
       <div class="marquee marquee--contact" aria-hidden="true">
@@ -482,5 +488,6 @@
   <script src="effects.js?v=20261118-2"></script>
 <script src="studio.js?v=portfolio-photo"></script><script src="navigation.js?v=studio-nav4"></script><script type="module" src="configurator.js?v=fit-camera"></script>
 <script src="porsche-reveal.js?v=polished-cards" defer></script>
+<script src="feedback.js" defer></script>
 </body>
 </html>

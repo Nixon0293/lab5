@@ -799,3 +799,29 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
     font-size: 16px;
   }
 }
+
+.feedback-form {
+  display: grid;
+  gap: 14px;
+  max-width: 560px;
+  margin-top: 24px;
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid #c9b89940;
+  border-radius: 16px;
+  background: #1c1e1a;
+}
+.feedback-form label { display: grid; gap: 5px; }
+.feedback-form label span { color: #c5bfb4; font-size: .85rem; }
+.feedback-form :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #c9b89955;
+  border-radius: 8px;
+  background: var(--portfolio-surface);
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+.feedback-form textarea { resize: vertical; }
+.feedback-form .auto-button { justify-self: start; cursor: pointer; }
