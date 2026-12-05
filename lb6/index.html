@@ -9,8 +9,9 @@
             display: grid;
             place-items: center;
             min-height: 100vh;
+            min-height: 100svh;
             margin: 0;
-            background: #fff;
+            background: #f7f8fa;
             font-family: Arial, sans-serif;
         }
 
@@ -23,21 +24,25 @@
                 "lower lower lower ."
                 "large . . ."
                 ". . . footer";
-            width: 90%;
+            box-sizing: border-box;
+            width: calc(100% - 32px);
             max-width: 600px;
-            gap: 5px;
-            padding: 8px;
-            background: #f2f2f2;
+            gap: 8px;
+            padding: 12px;
+            border: 1px solid #e1e5eb;
+            border-radius: 12px;
+            background: #fff;
         }
 
         .block {
             display: grid;
             place-items: center;
-            padding: 4px;
-            border-radius: 5px;
-            color: #fff;
+            padding: 6px;
+            border-radius: 8px;
+            color: #1f2937;
             font-size: 14px;
             font-weight: bold;
+            line-height: 1.25;
             text-align: center;
         }
 
@@ -46,6 +51,19 @@
         .lower { grid-area: lower; background: #ff9f1c; }
         .large { grid-area: large; background: #ffb6b9; }
         .footer { grid-area: footer; background: #4d96ff; }
+
+        @media (max-width: 480px) {
+            .grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-rows: none;
+                grid-auto-rows: minmax(52px, auto);
+                grid-template-areas:
+                    "wide wide"
+                    "full full"
+                    "lower lower"
+                    "large footer";
+            }
+        }
     </style>
 </head>
 <body>
