@@ -921,3 +921,18 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
   .automotive .contact-options { align-items: stretch; }
   .automotive .contact-options .contact-links { grid-auto-rows: 1fr; }
 }
+
+
+@media (max-width: 760px), (hover: none), (pointer: coarse) {
+  .automotive .porsche-reveal { background: var(--portfolio-surface); }
+
+  .automotive .porsche-reveal__photo img { display: block; }
+
+  .automotive .porsche-reveal__photo::after {
+    background: linear-gradient(180deg,
+      var(--portfolio-surface), transparent 22%, transparent 58%,
+      var(--portfolio-surface) calc(100% - 2px));
+  }
+
+  html:has(.porsche-reveal) { scroll-behavior: auto; }
+}

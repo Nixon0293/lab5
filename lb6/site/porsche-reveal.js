@@ -3,6 +3,7 @@
   const frame = section.querySelector('.porsche-reveal__frame');
   const photo = frame.querySelector('img');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const revealMotion = matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   let pendingFrame = 0;
 
   function renderReveal() {
@@ -34,22 +35,22 @@
 
   function render() {
     pendingFrame = 0;
-    renderReveal();
+    if (revealMotion.matches) renderReveal();
   }
 
   function schedule() {
-    if (!reducedMotion.matches && !pendingFrame) pendingFrame = requestAnimationFrame(render);
+    if (revealMotion.matches && !pendingFrame) pendingFrame = requestAnimationFrame(render);
   }
 
   function applyPreference() {
-    section.classList.toggle('is-scroll-reveal', !reducedMotion.matches);
+    section.classList.toggle('is-scroll-reveal', revealMotion.matches);
     schedule();
   }
 
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   photo.addEventListener('load', schedule);
-  reducedMotion.addEventListener('change', applyPreference);
+  revealMotion.addEventListener('change', applyPreference);
   const rail = document.querySelector('#model-rail');
   const controls = document.querySelector('.gallery-controls');
   const [previous, next] = controls.querySelectorAll('button');
