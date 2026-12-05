@@ -969,9 +969,7 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
   }
 
   .automotive .is-scroll-reveal .porsche-reveal__next {
-    clip-path: none;
-    opacity: var(--mobile-reveal-opacity, 0);
-    will-change: opacity;
+    will-change: clip-path;
   }
 
   .automotive .is-scroll-reveal .porsche-reveal__photo img {

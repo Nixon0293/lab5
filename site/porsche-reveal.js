@@ -7,14 +7,16 @@
   let pendingFrame = 0;
   let geometry;
   let lastProgress;
+  let lastFrameTime;
 
   function measure() {
     geometry = undefined;
     lastProgress = undefined;
+    lastFrameTime = undefined;
     schedule();
   }
 
-  function renderReveal() {
+  function renderReveal(now) {
     const bounds = section.getBoundingClientRect();
     if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
     if (!geometry) {
@@ -36,7 +38,14 @@
     }
 
     const { x, y, width, height, stickyTop, travel, radius } = geometry;
-    const progress = Math.min(1, Math.max(0, (stickyTop - bounds.top) / travel));
+    const target = Math.min(1, Math.max(0, (stickyTop - bounds.top) / travel));
+    let progress = target;
+    if (touchLayout.matches && lastProgress !== undefined && Math.abs(target - lastProgress) > .001) {
+      const elapsed = Math.max(16, Math.min(50, now - lastFrameTime));
+      progress = lastProgress + (target - lastProgress) * (1 - Math.exp(-elapsed / 85));
+      schedule();
+    }
+    lastFrameTime = now;
     if (progress === lastProgress) return;
     lastProgress = progress;
     const push = Math.min(1, progress / .55);
@@ -46,19 +55,14 @@
     const shiftX = (width / 2 - x) * easedPush;
     const shiftY = (height / 2 - y) * easedPush;
     section.style.setProperty('--headlight-shift', shiftX + 'px ' + shiftY + 'px');
-    if (touchLayout.matches) {
-      section.style.setProperty('--mobile-reveal-opacity', String(easedReveal));
-      section.style.setProperty('--headlight-zoom', String(1 + 1.4 * easedPush));
-    } else {
-      section.style.setProperty('--reveal-spot', (x + shiftX) + 'px ' + (y + shiftY) + 'px');
-      section.style.setProperty('--portal-radius', radius * easedReveal + 'px');
-      section.style.setProperty('--headlight-zoom', String(1 + 4 * easedPush));
-    }
+    section.style.setProperty('--reveal-spot', (x + shiftX) + 'px ' + (y + shiftY) + 'px');
+    section.style.setProperty('--portal-radius', radius * easedReveal + 'px');
+    section.style.setProperty('--headlight-zoom', String(1 + 4 * easedPush));
   }
 
-  function render() {
+  function render(now) {
     pendingFrame = 0;
-    if (!reducedMotion.matches) renderReveal();
+    if (!reducedMotion.matches) renderReveal(now);
   }
 
   function schedule() {
