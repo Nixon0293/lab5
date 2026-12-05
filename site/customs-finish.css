@@ -67,3 +67,82 @@
     gap: 12px;
   }
 }
+
+.automotive.customs-page {
+  background: #151613;
+}
+
+.customs-page .customs-layout {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+}
+
+.customs-page :is(.customs-form, .customs-result) {
+  padding: clamp(16px, 2.5vw, 36px);
+  background: #1c1e19;
+  border: 1px solid #ffffff20;
+  translate: none !important;
+  opacity: 1 !important;
+}
+
+.customs-page .customs-result {
+  position: static;
+  --duty: #c9b899;
+  --recycling: #a68e6d;
+  --fees: #eee3d3;
+  --other: #a49f94;
+}
+
+.customs-page .customs-result::after { content: none; }
+.customs-page .form-step { margin: 0; }
+.customs-page .form-step h2 { font-size: 1.1rem; font-weight: 650; }
+.customs-page .customs-form { gap: clamp(16px, 2vw, 24px); }
+
+.customs-page .customs-form :is(input, select) {
+  box-sizing: border-box;
+  min-height: 46px;
+  padding-inline: 12px;
+  border-radius: 8px;
+  background: #151613;
+}
+
+.customs-page .customs-form :is(input, select):focus {
+  box-shadow: 0 0 0 2px #c9b89936;
+}
+
+.customs-page .customs-total {
+  background: #28271f;
+  border-color: #c9b89940;
+}
+
+.customs-page .formula {
+  background: #151613;
+  border-color: #ffffff20;
+  border-radius: 8px;
+}
+
+.customs-rate { display: grid; gap: .45rem; }
+.customs-rate .text-button {
+  justify-self: start;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid #c9b89960;
+  border-radius: 999px;
+  font: inherit;
+  font-size: .85rem;
+}
+.customs-rate .text-button:not(:disabled):hover { background: #c9b89918; }
+.customs-rate .text-button:disabled { opacity: .7; cursor: wait; }
+.customs-rate p { font-size: .76rem; line-height: 1.5; color: #d3cabe; }
+
+@media (max-width: 760px) {
+  .customs-page .customs-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+.customs-page .customs-advanced summary:hover { color: #f4eee4; }
+.customs-page .customs-advanced__fields { animation: none; }
+.customs-page .action-button:hover {
+  background: #e9dcc6;
+  color: #181715;
+  box-shadow: none;
+  transform: none;
+}

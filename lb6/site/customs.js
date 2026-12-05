@@ -6,6 +6,7 @@
   const result = field('customsResult');
   const discuss = field('discussResult');
   const refresh = field('refreshRate');
+  const officialStatus = field('officialRateStatus');
   const inputs = [...form.querySelectorAll('input')];
   const amountIds = ['total', 'dutyByn', 'dutyEur', 'recyclingOut', 'feeOut', 'otherOut'];
   const barIds = ['dutyBar', 'recycleBar', 'feesBar', 'otherBar'];
@@ -98,9 +99,14 @@
     refresh.disabled = false;
   }
 
+  const advanced = form.querySelector('.customs-advanced');
+  form.addEventListener('invalid', event => {
+    if (advanced.contains(event.target)) advanced.open = true;
+  }, true);
+
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (calculate()) result.focus();
+    if (calculate()) result.focus({ preventScroll: true });
   });
 
   form.addEventListener('input', event => {
@@ -111,7 +117,6 @@
     }
     if (id === 'importDate') {
       cancelRequest();
-      form.querySelector('.customs-advanced').open = true;
       for (const key of Object.keys(rateDates)) {
         field(key).value = '';
         rateDates[key] = '';
@@ -119,11 +124,12 @@
       field('rateStatus').textContent = 'Введите курс EUR на выбранную дату или получите его из НБРБ.';
       field('usdRateStatus').textContent = 'Введите курс USD на выбранную дату или получите его из НБРБ.';
     }
+    if (id === 'importDate') updateOfficialRates();
     if (id === 'eurRate' || id === 'usdRate') {
       cancelRequest();
       rateDates[id] = imported;
       field(id === 'eurRate' ? 'rateStatus' : 'usdRateStatus').textContent = 'Ручной ввод на ' + dateLabel(imported);
-      if (field('rateStatus').textContent.startsWith('Получаю')) field('rateStatus').textContent = 'Проверьте курс EUR на выбранную дату.';
+      officialStatus.textContent = 'Используется ручной ввод курса.';
     }
     calculate();
   });
@@ -138,15 +144,18 @@
     return (data.Cur_OfficialRate / data.Cur_Scale).toFixed(4);
   }
 
-  refresh.addEventListener('click', async () => {
+  async function updateOfficialRates() {
     const date = field('importDate').value;
-    if (!date) return;
+    if (!date) {
+      officialStatus.textContent = 'Укажите дату оформления.';
+      return;
+    }
     cancelRequest();
     const request = new AbortController();
     activeRequest = request;
     const timer = setTimeout(() => request.abort(), 10000);
     refresh.disabled = true;
-    field('rateStatus').textContent = 'Получаю официальные курсы НБРБ…';
+    officialStatus.textContent = 'Загружаю курсы НБРБ…';
     try {
       const currencies = ['EUR', 'USD'];
       const rates = await Promise.all(currencies.map(currency => fetchRate(currency, date, request.signal)));
@@ -158,15 +167,19 @@
         field(index ? 'usdRateStatus' : 'rateStatus').textContent = 'НБРБ, ' + dateLabel(date) +
           ' · 1 ' + currency + ' = ' + rates[index].replace('.', ',') + ' BYN';
       });
+      officialStatus.textContent = 'НБРБ на ' + dateLabel(date) + ' · EUR ' +
+        rates[0].replace('.', ',') + ' · USD ' + rates[1].replace('.', ',') + ' BYN';
       calculate();
     } catch {
-      if (request === activeRequest) field('rateStatus').textContent =
-        'Не удалось получить курсы. Проверьте их на сайте НБРБ и введите вручную.';
+      if (request === activeRequest) officialStatus.textContent =
+        'НБРБ недоступен. Проверьте дату или введите курсы в разделе ниже.';
     } finally {
       clearTimeout(timer);
       if (request === activeRequest) cancelRequest();
     }
-  });
+  }
 
+  refresh.addEventListener('click', updateOfficialRates);
   calculate();
+  updateOfficialRates();
 })();
