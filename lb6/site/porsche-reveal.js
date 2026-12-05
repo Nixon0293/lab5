@@ -4,31 +4,49 @@
   const photo = frame.querySelector('img');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let pendingFrame = 0;
+  let geometry;
+  let lastProgress;
+
+  function measure() {
+    geometry = undefined;
+    lastProgress = undefined;
+    schedule();
+  }
 
   function renderReveal() {
     const bounds = section.getBoundingClientRect();
     if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
-    const travel = Math.max(1, section.offsetHeight - frame.offsetHeight);
-    const progress = Math.min(1, Math.max(0, (frame.getBoundingClientRect().top - bounds.top) / travel));
+    if (!geometry) {
+      const width = frame.clientWidth;
+      const height = frame.clientHeight;
+      const imageWidth = photo.naturalWidth;
+      const imageHeight = photo.naturalHeight;
+      if (!width || !height || !imageWidth || !imageHeight) return;
+      const cover = Math.max(width / imageWidth, height / imageHeight);
+      const x = width / 2 - imageWidth * cover * .115;
+      const y = height / 2 - imageHeight * cover * .08;
+      geometry = {
+        x, y, width, height,
+        stickyTop: parseFloat(getComputedStyle(frame).top) || 0,
+        travel: Math.max(1, bounds.height - frame.offsetHeight),
+        radius: Math.hypot(width, height) * .56
+      };
+      section.style.setProperty('--headlight-origin', x + 'px ' + y + 'px');
+    }
+
+    const { x, y, width, height, stickyTop, travel, radius } = geometry;
+    const progress = Math.min(1, Math.max(0, (stickyTop - bounds.top) / travel));
+    if (progress === lastProgress) return;
+    lastProgress = progress;
     const push = Math.min(1, progress / .55);
     const reveal = Math.max(0, (progress - .24) / .76);
     const easedPush = push * push * (3 - 2 * push);
     const easedReveal = reveal * reveal * (3 - 2 * reveal);
-    if (photo.naturalWidth && photo.naturalHeight) {
-      const width = frame.clientWidth;
-      const height = frame.clientHeight;
-      const cover = Math.max(width / photo.naturalWidth, height / photo.naturalHeight);
-      const imageWidth = photo.naturalWidth * cover;
-      const imageHeight = photo.naturalHeight * cover;
-      const x = (width - imageWidth) / 2 + imageWidth * .385;
-      const y = (height - imageHeight) / 2 + imageHeight * .42;
-      const shiftX = (width / 2 - x) * easedPush;
-      const shiftY = (height / 2 - y) * easedPush;
-      section.style.setProperty('--headlight-origin', x + 'px ' + y + 'px');
-      section.style.setProperty('--headlight-shift', shiftX + 'px ' + shiftY + 'px');
-      section.style.setProperty('--reveal-spot', (x + shiftX) + 'px ' + (y + shiftY) + 'px');
-      section.style.setProperty('--portal-radius', Math.hypot(width, height) * .56 * easedReveal + 'px');
-    }
+    const shiftX = (width / 2 - x) * easedPush;
+    const shiftY = (height / 2 - y) * easedPush;
+    section.style.setProperty('--headlight-shift', shiftX + 'px ' + shiftY + 'px');
+    section.style.setProperty('--reveal-spot', (x + shiftX) + 'px ' + (y + shiftY) + 'px');
+    section.style.setProperty('--portal-radius', radius * easedReveal + 'px');
     section.style.setProperty('--headlight-zoom', String(1 + 4 * easedPush));
   }
 
@@ -43,12 +61,12 @@
 
   function applyPreference() {
     section.classList.toggle('is-scroll-reveal', !reducedMotion.matches);
-    schedule();
+    measure();
   }
 
   addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', schedule);
-  photo.addEventListener('load', schedule);
+  addEventListener('resize', measure);
+  photo.addEventListener('load', measure);
   reducedMotion.addEventListener('change', applyPreference);
   const rail = document.querySelector('#model-rail');
   const controls = document.querySelector('.gallery-controls');

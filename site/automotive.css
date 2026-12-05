@@ -945,3 +945,23 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 
   .automotive .porsche-reveal__copy { z-index: 1; }
 }
+
+
+@media (max-width: 760px), (pointer: coarse) {
+  .automotive .porsche-reveal.is-scroll-reveal {
+    min-height: calc(100svh - var(--masthead-height) + clamp(180px, 56svh, 520px));
+  }
+
+  .automotive .porsche-reveal__copy h2 {
+    font-size: clamp(26px, 7vw, 56px);
+    text-wrap: balance;
+  }
+}
+
+@media (max-height: 480px) and (orientation: landscape) {
+  .automotive .porsche-reveal__frame { padding-block: 12px; }
+  .automotive .porsche-reveal__copy h2 {
+    font-size: clamp(24px, 8svh, 36px);
+    margin-block-end: 6px;
+  }
+}
