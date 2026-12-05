@@ -3,7 +3,6 @@
   const frame = section.querySelector('.porsche-reveal__frame');
   const photo = frame.querySelector('img');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const revealMotion = matchMedia('(min-width: 761px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   let pendingFrame = 0;
 
   function renderReveal() {
@@ -35,22 +34,22 @@
 
   function render() {
     pendingFrame = 0;
-    if (revealMotion.matches) renderReveal();
+    if (!reducedMotion.matches) renderReveal();
   }
 
   function schedule() {
-    if (revealMotion.matches && !pendingFrame) pendingFrame = requestAnimationFrame(render);
+    if (!reducedMotion.matches && !pendingFrame) pendingFrame = requestAnimationFrame(render);
   }
 
   function applyPreference() {
-    section.classList.toggle('is-scroll-reveal', revealMotion.matches);
+    section.classList.toggle('is-scroll-reveal', !reducedMotion.matches);
     schedule();
   }
 
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', schedule);
   photo.addEventListener('load', schedule);
-  revealMotion.addEventListener('change', applyPreference);
+  reducedMotion.addEventListener('change', applyPreference);
   const rail = document.querySelector('#model-rail');
   const controls = document.querySelector('.gallery-controls');
   const [previous, next] = controls.querySelectorAll('button');
@@ -76,13 +75,4 @@
   updateControls();
 
   applyPreference();
-
-  if (!revealMotion.matches && !reducedMotion.matches && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      section.classList.add('is-mobile-visible');
-      observer.disconnect();
-    }, { threshold: .2 });
-    observer.observe(frame);
-  }
 })();

@@ -934,15 +934,14 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
       var(--portfolio-surface) calc(100% - 2px));
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .porsche-reveal.is-mobile-visible .porsche-reveal__photo {
-      animation: mobile-studio-photo 480ms ease-out both;
-    }
+  .automotive .porsche-reveal__frame::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(32px, 9svh, 80px);
+    background: linear-gradient(180deg, transparent, var(--portfolio-surface) calc(100% - 2px));
+    pointer-events: none;
   }
-}
 
-
-@keyframes mobile-studio-photo {
-  from { opacity: .65; transform: scale(1.025); }
-  to { opacity: 1; transform: scale(1); }
+  .automotive .porsche-reveal__copy { z-index: 1; }
 }
