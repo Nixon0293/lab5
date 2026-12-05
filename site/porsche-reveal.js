@@ -76,4 +76,13 @@
   updateControls();
 
   applyPreference();
+
+  if (!revealMotion.matches && !reducedMotion.matches && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      section.classList.add('is-mobile-visible');
+      observer.disconnect();
+    }, { threshold: .2 });
+    observer.observe(frame);
+  }
 })();

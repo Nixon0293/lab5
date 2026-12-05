@@ -934,5 +934,15 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
       var(--portfolio-surface) calc(100% - 2px));
   }
 
-  html:has(.porsche-reveal) { scroll-behavior: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    .porsche-reveal.is-mobile-visible .porsche-reveal__photo {
+      animation: mobile-studio-photo 480ms ease-out both;
+    }
+  }
+}
+
+
+@keyframes mobile-studio-photo {
+  from { opacity: .65; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
 }
