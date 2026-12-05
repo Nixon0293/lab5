@@ -79,6 +79,19 @@ async function loadRates() {
     if (inBrowser) document.querySelector('#rates').textContent = result;
 }
 
+async function loadOfficialRate() {
+    const output = document.querySelector('#official-rate');
+    try {
+        const rate = await getJSON('https://api.nbrb.by/exrates/rates/USD?parammode=2');
+        output.textContent = rate.Date.slice(0, 10) + ' · ' +
+            rate.Cur_Scale + ' USD = ' + rate.Cur_OfficialRate + ' BYN';
+    } catch (error) {
+        console.error('Ошибка запроса к НБРБ:', error.message);
+        output.textContent = 'Не удалось получить официальный курс НБРБ.';
+    }
+}
+
 runTasks();
 loadPosts();
 loadRates();
+if (inBrowser) loadOfficialRate();
