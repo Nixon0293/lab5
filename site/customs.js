@@ -11,7 +11,7 @@
   const amountIds = ['total', 'dutyByn', 'dutyEur', 'recyclingOut', 'feeOut', 'otherOut'];
   const barIds = ['dutyBar', 'recycleBar', 'feesBar', 'otherBar'];
   const dateOfFees = '2026-11-15';
-  const rateDates = { eurRate: dateOfFees, usdRate: dateOfFees };
+  const rateDates = { eurRate: '', usdRate: '' };
   const telegram = 'https://t.me/dmittrixx';
   const formats = [0, 1, 2].map(digits => new Intl.NumberFormat('ru-BY', {
     minimumFractionDigits: digits, maximumFractionDigits: digits
@@ -136,7 +136,7 @@
 
   async function fetchRate(currency, date, signal) {
     const response = await fetch('https://api.nbrb.by/exrates/rates/' + currency +
-      '?parammode=2&ondate=' + encodeURIComponent(date), { signal });
+      '?parammode=2&ondate=' + encodeURIComponent(date), { signal, cache: 'no-store' });
     if (!response.ok) throw new Error();
     const data = await response.json();
     if (!Number.isFinite(data.Cur_OfficialRate) || data.Cur_OfficialRate <= 0 ||
@@ -167,7 +167,7 @@
         field(index ? 'usdRateStatus' : 'rateStatus').textContent = 'НБРБ, ' + dateLabel(date) +
           ' · 1 ' + currency + ' = ' + rates[index].replace('.', ',') + ' BYN';
       });
-      officialStatus.textContent = 'НБРБ на ' + dateLabel(date) + ' · EUR ' +
+      officialStatus.textContent = 'Курсы получены от НБРБ на ' + dateLabel(date) + ' · EUR ' +
         rates[0].replace('.', ',') + ' · USD ' + rates[1].replace('.', ',') + ' BYN';
       calculate();
     } catch {
@@ -180,6 +180,9 @@
   }
 
   refresh.addEventListener('click', updateOfficialRates);
-  calculate();
-  updateOfficialRates();
+  const today = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Europe/Minsk', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).format(new Date());
+  field('importDate').value = today;
+  field('importDate').dispatchEvent(new Event('input', { bubbles: true }));
 })();
