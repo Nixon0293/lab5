@@ -2,6 +2,7 @@
   const section = document.querySelector('#porsche-reveal');
   const frame = section.querySelector('.porsche-reveal__frame');
   const photo = frame.querySelector('img');
+  const touchLayout = matchMedia('(max-width: 760px), (pointer: coarse)');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let pendingFrame = 0;
   let geometry;
@@ -45,9 +46,14 @@
     const shiftX = (width / 2 - x) * easedPush;
     const shiftY = (height / 2 - y) * easedPush;
     section.style.setProperty('--headlight-shift', shiftX + 'px ' + shiftY + 'px');
-    section.style.setProperty('--reveal-spot', (x + shiftX) + 'px ' + (y + shiftY) + 'px');
-    section.style.setProperty('--portal-radius', radius * easedReveal + 'px');
-    section.style.setProperty('--headlight-zoom', String(1 + 4 * easedPush));
+    if (touchLayout.matches) {
+      section.style.setProperty('--mobile-reveal-opacity', String(easedReveal));
+      section.style.setProperty('--headlight-zoom', String(1 + 1.4 * easedPush));
+    } else {
+      section.style.setProperty('--reveal-spot', (x + shiftX) + 'px ' + (y + shiftY) + 'px');
+      section.style.setProperty('--portal-radius', radius * easedReveal + 'px');
+      section.style.setProperty('--headlight-zoom', String(1 + 4 * easedPush));
+    }
   }
 
   function render() {
@@ -67,6 +73,7 @@
   addEventListener('scroll', schedule, { passive: true });
   addEventListener('resize', measure);
   photo.addEventListener('load', measure);
+  touchLayout.addEventListener('change', measure);
   reducedMotion.addEventListener('change', applyPreference);
   const rail = document.querySelector('#model-rail');
   const controls = document.querySelector('.gallery-controls');
