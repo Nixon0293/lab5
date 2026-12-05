@@ -40,16 +40,18 @@
     const { x, y, width, height, stickyTop, travel, radius } = geometry;
     const target = Math.min(1, Math.max(0, (stickyTop - bounds.top) / travel));
     let progress = target;
-    if (touchLayout.matches && lastProgress !== undefined && Math.abs(target - lastProgress) > .001) {
+    const touch = touchLayout.matches;
+    if (touch && lastProgress !== undefined && Math.abs(target - lastProgress) > .001) {
       const elapsed = Math.max(16, Math.min(50, now - lastFrameTime));
-      progress = lastProgress + (target - lastProgress) * (1 - Math.exp(-elapsed / 85));
+      progress = lastProgress + (target - lastProgress) * (1 - Math.exp(-elapsed / 105));
       schedule();
     }
     lastFrameTime = now;
     if (progress === lastProgress) return;
     lastProgress = progress;
-    const push = Math.min(1, progress / .55);
-    const reveal = Math.max(0, (progress - .24) / .76);
+    const push = Math.min(1, progress / (touch ? .72 : .55));
+    const revealStart = touch ? .16 : .24;
+    const reveal = Math.max(0, (progress - revealStart) / (1 - revealStart));
     const easedPush = push * push * (3 - 2 * push);
     const easedReveal = reveal * reveal * (3 - 2 * reveal);
     const shiftX = (width / 2 - x) * easedPush;
