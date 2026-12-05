@@ -10,7 +10,6 @@
   const inputs = [...form.querySelectorAll('input')];
   const amountIds = ['total', 'dutyByn', 'dutyEur', 'recyclingOut', 'feeOut', 'otherOut'];
   const barIds = ['dutyBar', 'recycleBar', 'feesBar', 'otherBar'];
-  const dateOfFees = '2026-11-15';
   const rateDates = { eurRate: '', usdRate: '' };
   const telegram = 'https://t.me/dmittrixx';
   const formats = [0, 1, 2].map(digits => new Intl.NumberFormat('ru-BY', {
@@ -76,8 +75,7 @@
       const percent = fmt(value) + ' € × ' + Math.round(duty.percent * 100) + '%';
       field('formula').textContent = (duty.percent ? 'Максимум из ' + percent + ' и ' : '') +
         perVolume + ' = ' + fmt(duty.amount) + ' €';
-      field('customsError').textContent = imported === dateOfFees ? '' :
-        'Сборы указаны на 15.11.2026. Уточните их размер на выбранную дату.';
+      field('customsError').textContent = '';
       const draft = 'Здравствуйте, Дмитрий! Хочу уточнить расчёт ввоза автомобиля.\n' +
         'Дата выпуска — ' + dateLabel(made) + ', оформление — ' + dateLabel(imported) + '.\n' +
         'Двигатель — бензин / дизель, ' + fmt(cc, 0) + ' см³. Таможенная стоимость — ' + fmt(value) + ' €.\n' +
