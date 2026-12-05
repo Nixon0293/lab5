@@ -68,7 +68,7 @@
   }
 }
 
-.automotive.customs-page {
+.automotive.inner-page.customs-page {
   background: #151613;
 }
 
@@ -145,4 +145,33 @@
   color: #181715;
   box-shadow: none;
   transform: none;
+}
+
+@media (max-width: 760px) {
+  .customs-page .header { background: #101110; }
+  .customs-page .customs-intro h1 {
+    font-size: clamp(32px, 10.5vw, 56px);
+    overflow-wrap: anywhere;
+  }
+
+  .customs-page .customs-dates label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .customs-page .customs-dates input[type="date"] {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 0;
+  }
+
+  .customs-page .customs-dates input[type="date"]::-webkit-date-and-time-value {
+    min-width: 0;
+    padding-inline: 12px;
+  }
 }
