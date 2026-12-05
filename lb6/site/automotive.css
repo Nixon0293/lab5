@@ -892,3 +892,31 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
     color: #181914;
   }
 }
+
+.automotive #contact .section-head__title {
+  max-width: 22ch;
+  font-size: clamp(32px, 5vw, 72px);
+  margin-block: 8px 12px;
+}
+.automotive #contact .section-head__lead {
+  margin-block: 0;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+}
+.automotive .contact-options {
+  --contact-panel: #201f1b;
+  --contact-edge: #c9b89946;
+  gap: clamp(14px, 2vw, 24px);
+}
+.automotive .contact-options :is(.contact-link, .feedback-form) {
+  background: var(--contact-panel);
+  border-color: var(--contact-edge);
+  border-radius: 14px;
+}
+.automotive .contact-options .contact-link b { color: var(--portfolio-accent); }
+.automotive .contact-options .contact-link:hover { border-color: var(--portfolio-accent); }
+.automotive .feedback-form { padding: clamp(16px, 2vw, 24px); }
+.automotive .feedback-form :is(input, textarea) { border-color: var(--contact-edge); }
+@media (min-width: 701px) {
+  .automotive .contact-options { align-items: stretch; }
+  .automotive .contact-options .contact-links { grid-auto-rows: 1fr; }
+}

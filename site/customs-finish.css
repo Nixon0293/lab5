@@ -48,3 +48,22 @@
 @media (prefers-reduced-motion: no-preference) {
   .customs-result .cost-bars i { transition: flex-grow .42s cubic-bezier(.2,.7,.3,1); }
 }
+
+.customs-form .customs-dates { align-items: start; }
+.customs-dates input[type="date"] {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  min-height: 46px;
+}
+.customs-dates input[type="date"]::-webkit-date-and-time-value {
+  margin: 0;
+  text-align: start;
+}
+@media (max-width: 700px) {
+  .customs-form .customs-dates {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
