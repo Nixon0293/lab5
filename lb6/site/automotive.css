@@ -924,23 +924,39 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 
 
 @media (max-width: 760px), (hover: none), (pointer: coarse) {
-  .automotive .porsche-reveal { background: var(--portfolio-surface); }
+  #home .auto-hero__photo {
+    background-image:
+      linear-gradient(180deg, transparent 62%, #101110 99%),
+      linear-gradient(90deg, #101110f0, #101110a8),
+      url("img/gallery-road.jpg");
+  }
+
+  .automotive .porsche-reveal { background: #101110; }
 
   .automotive .porsche-reveal__photo img { display: block; }
 
   .automotive .porsche-reveal__photo::after {
-    background: linear-gradient(180deg,
-      var(--portfolio-surface), transparent 22%, transparent 58%,
-      var(--portfolio-surface) calc(100% - 2px));
+    background: linear-gradient(180deg, transparent 58%, var(--portfolio-surface));
   }
 
+  .automotive .porsche-reveal__frame::before,
   .automotive .porsche-reveal__frame::after {
     content: "";
     position: absolute;
-    inset: auto 0 0;
+    inset-inline: 0;
+    pointer-events: none;
+  }
+
+  .automotive .porsche-reveal__frame::before {
+    top: 0;
+    height: clamp(72px, 24svh, 180px);
+    background: linear-gradient(180deg, #101110 2px, #101110b3 30%, #10111000);
+  }
+
+  .automotive .porsche-reveal__frame::after {
+    bottom: 0;
     height: clamp(32px, 9svh, 80px);
     background: linear-gradient(180deg, transparent, var(--portfolio-surface) calc(100% - 2px));
-    pointer-events: none;
   }
 
   .automotive .porsche-reveal__copy { z-index: 1; }
