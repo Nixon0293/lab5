@@ -456,11 +456,12 @@
             <span>Телефон</span><strong>+375 (29) 113-85-97</strong><b aria-hidden="true">↗</b>
           </a>
         </div>
-        <form class="feedback-form" id="feedback-form" method="post" aria-labelledby="feedback-title">
+        <form class="feedback-form" id="feedback-form" method="post" action="https://forminit.com/f/rxzofcz64la" enctype="multipart/form-data" aria-labelledby="feedback-title">
           <h3 id="feedback-title">Отзыв о сайте</h3>
-          <label>Имя <span>(необязательно)</span><input name="name" autocomplete="given-name" maxlength="80"></label>
-          <label>Отзыв<textarea name="message" rows="4" required maxlength="2000"></textarea></label>
-          <button class="auto-button" type="submit">Открыть письмо с отзывом</button>
+          <label>Имя <span>(необязательно)</span><input name="fi-sender-fullName" autocomplete="given-name" maxlength="80"></label>
+          <label>Отзыв<textarea name="fi-text-message" rows="4" required maxlength="2000"></textarea></label>
+          <button class="auto-button" type="submit">Отправить отзыв</button>
+          <p id="feedback-status" role="status"></p>
         </form>
       </div>
 
@@ -488,6 +489,7 @@
   <script src="effects.js?v=20261118-2"></script>
 <script src="studio.js?v=portfolio-photo"></script><script src="navigation.js?v=studio-nav4"></script><script type="module" src="configurator.js?v=fit-camera"></script>
 <script src="porsche-reveal.js?v=polished-cards" defer></script>
-<script src="feedback.js" defer></script>
+<script src="https://forminit.com/sdk/v1/forminit.js" defer></script>
+<script src="feedback.js?v=forminit" defer></script>
 </body>
 </html>
