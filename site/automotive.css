@@ -825,3 +825,70 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 }
 .feedback-form textarea { resize: vertical; }
 .feedback-form .auto-button { justify-self: start; cursor: pointer; }
+
+.automotive .contact-options {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1fr);
+  gap: clamp(14px, 2.5vw, 32px);
+  align-items: start;
+}
+.automotive .contact-options .contact-links {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+.automotive .contact-options .contact-link {
+  min-height: 72px;
+  padding-block: 12px;
+}
+.feedback-form {
+  max-width: none;
+  margin: 0;
+  gap: 12px;
+}
+.feedback-form h3 { margin: 0 0 2px; font-size: clamp(1.25rem, 2vw, 1.65rem); }
+.feedback-form label span { color: inherit; }
+.feedback-form label small { color: #c5bfb4; font-weight: 400; }
+#feedback-status:empty { display: none; }
+@media (max-width: 700px) {
+  .automotive .contact-options { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+
+@media (max-width: 1080px) {
+  .automotive .header .burger,
+  .automotive .header .burger.is-open { background: #c9b89914; border-color: #c9b89970; }
+  .automotive .header .burger span { background: #e4cda8; }
+  .automotive .header .nav {
+    inset: calc(var(--masthead-height) + 8px) var(--pad) auto auto;
+    width: min(390px, calc(100% - 2 * var(--pad)));
+    max-height: calc(100dvh - var(--masthead-height) - 16px);
+    padding: 10px;
+    background: #191a16;
+    border: 1px solid #c9b89945;
+    border-radius: 18px;
+    box-shadow: 0 12px 32px #0007;
+  }
+  .automotive .header .nav__list { gap: 6px; }
+  .automotive .header .nav__link,
+  .automotive .header .nav__contact .nav__link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 9px 13px;
+    border: 1px solid #c9b89930;
+    border-radius: 10px;
+    background: #ffffff06;
+    color: #f5efe6;
+    font-size: .9rem;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .automotive .header .nav__link:is([aria-current], :hover, :focus-visible) {
+    background: #c9b89922;
+    border-color: #c9b89978;
+    color: #f5e1be;
+  }
+  .automotive .header .nav__contact .nav__link {
+    background: #e8e0d3;
+    color: #181914;
+  }
+}
