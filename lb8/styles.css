@@ -46,3 +46,16 @@ li {
 li label { min-width: 0; overflow-wrap: anywhere; }
 li.completed span { text-decoration: line-through; color: #666; }
 li button { flex-shrink: 0; background: #ad3632; }
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 15px;
+}
+.filters button {
+    flex: 1;
+    background: #666;
+}
+.filters button.active {
+    background: #327b32;
+}

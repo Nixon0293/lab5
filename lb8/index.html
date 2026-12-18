@@ -14,6 +14,11 @@
             <input id="taskInput" required placeholder="Введите задачу" aria-label="Новая задача">
             <button type="submit">Добавить</button>
         </form>
+        <div class="filters">
+            <button type="button" data-filter="all">Все</button>
+            <button type="button" data-filter="completed">Выполненные</button>
+            <button type="button" data-filter="active">Невыполненные</button>
+        </div>
         <ul id="taskList"></ul>
     </main>
 </body>
