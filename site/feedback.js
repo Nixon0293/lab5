@@ -75,20 +75,28 @@ function updateArrows() {
     previousReview.parentElement.style.display = rail.scrollWidth > rail.clientWidth ? 'flex' : 'none';
 }
 
+const ratingSummary = document.createElement('span');
+ratingSummary.className = 'review-average';
+reviewSection.querySelector('#review-heading').after(ratingSummary);
+
 function renderReviews() {
     reviewSection.hidden = !reviews.length;
     rail.replaceChildren();
+    if (!reviews.length) return;
+    const total = reviews.reduce((sum, review) => sum + review.rating, 0);
+    const average = (total / reviews.length).toFixed(1).replace('.', ',');
+    const forms = { one: 'отзыв', few: 'отзыва', many: 'отзывов' };
+    const word = forms[new Intl.PluralRules('ru').select(reviews.length)];
+    ratingSummary.textContent = '★ ' + average + ' из 5 · ' + reviews.length + ' ' + word;
     for (const review of reviews) {
         const card = document.createElement('article');
         card.className = 'review-card';
         const header = document.createElement('header');
         const author = document.createElement('strong');
         author.textContent = review.name || 'Гость';
-        const date = document.createElement('time');
-        date.textContent = new Date(review.date).toLocaleDateString('ru-RU');
         const quote = document.createElement('blockquote');
         quote.textContent = review.message;
-        header.append(author, date);
+        header.append(author);
         const stars = document.createElement('span');
         stars.className = 'review-stars';
         stars.textContent = '★'.repeat(review.rating) + '☆'.repeat(5 - review.rating);

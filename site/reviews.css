@@ -31,7 +31,9 @@
   border-radius: 18px; overflow-wrap: anywhere;
 }
 .review-card header { flex-wrap: wrap; justify-content: space-between; }
-.review-card time { font-size: 13px; color: #c9b899; }
+.review-header { flex-wrap: wrap; justify-content: flex-start; gap: 10px 18px; }
+.review-average { color: #eed19c; font-size: 16px; font-weight: 600; }
+.review-arrows { margin-left: auto; }
 .review-card blockquote { margin: 18px 0 0; white-space: pre-wrap; color: #eee8dd; line-height: 1.6; }
 @media (max-width: 980px) { .review-card { flex-basis: calc(50% - 8px); } }
 @media (max-width: 640px) {
