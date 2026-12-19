@@ -1,16 +1,16 @@
 .automotive #feedback-form {
-  gap: 18px;
-  padding: clamp(18px, 3vw, 32px);
-  background: linear-gradient(135deg, #24241e, #1a1b18);
+  gap: 16px;
+  padding: clamp(16px, 2vw, 24px);
+  background: var(--contact-panel);
   border: 1px solid #c9b89945;
-  border-radius: 20px;
+  border-radius: 14px;
 }
 #feedback-form h3, .review-header h3 {
   font: 400 clamp(24px, 2.4vw, 36px)/1.15 var(--auto-serif);
   color: #f5efe6;
 }
-#feedback-form :is(input,textarea) { padding: 14px; border-radius: 12px; line-height: 1.5; }
-#feedback-form :is(input,textarea):focus { outline: 2px solid #c9b899; outline-offset: 2px; }
+#feedback-form :is(input,textarea) { padding: 11px 14px; border-radius: 12px; line-height: 1.5; }
+#feedback-form :is(input,textarea):focus { outline: none; border-color: #c9b899; box-shadow: inset 0 0 0 1px #c9b899; }
 #feedback-form ::placeholder { color: #aba69c; }
 #feedback-form button:disabled { opacity: .65; }
 .review-section { margin-top: clamp(24px, 4vw, 52px); min-width: 0; grid-column: 1/-1; }
@@ -49,3 +49,28 @@
 #feedback-form .rating label:focus-within { outline: 2px solid #eed19c; border-radius: 8px; }
 .review-stars { display: block; letter-spacing: 3px; margin-top: 12px; }
 #feedback-form .review-notice { color: #c9c4ba; font-size: .82rem; line-height: 1.5; margin: 0; }
+
+.automotive #contact .contact-options { align-items: start; }
+.automotive #contact .contact-links {
+  align-self: start;
+  grid-auto-rows: auto;
+  gap: 12px;
+}
+.automotive #contact .contact-link {
+  min-height: 0;
+  padding: 18px 44px 18px 20px;
+  gap: 5px;
+}
+.automotive #contact .contact-link b { top: 50%; translate: 0 -50%; }
+#feedback-form, #feedback-form > label, #feedback-form .rating { min-width: 0; }
+#feedback-form textarea {
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  resize: none;
+}
+#feedback-form textarea::placeholder { white-space: pre-wrap; }
+#feedback-form .rating label { width: min(44px, 20%); }
+#feedback-form .rating input { padding: 0; margin: 0; }
