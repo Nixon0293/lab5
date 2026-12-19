@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="home-finish.css?v=achievement-grid4">
   <link rel="stylesheet" href="automotive.css?v=studio-headlight-smooth">
   <script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script>
+  <link rel="stylesheet" href="reviews.css">
 </head>
 <body class="automotive">
   <a class="skip-link" href="#home">К содержимому</a>
@@ -458,13 +459,32 @@
             </a>
           </div>
           <form class="feedback-form" id="feedback-form" method="post" action="https://forminit.com/f/rxzofcz64la" enctype="multipart/form-data" aria-labelledby="feedback-title">
-            <h3 id="feedback-title">Отзыв о сайте</h3>
-            <label><span>Имя <small>(необязательно)</small></span><input name="fi-sender-fullName" autocomplete="given-name" maxlength="80"></label>
-            <label><span>Отзыв</span><textarea name="fi-text-message" rows="3" required maxlength="2000"></textarea></label>
-            <button class="auto-button" type="submit">Отправить отзыв</button>
+            <h3 id="feedback-title">Поделитесь впечатлениями</h3>
+            <fieldset class="rating">
+              <legend>Ваша оценка</legend>
+                <label><input type="radio" name="rating" value="1" required aria-label="1 из 5"><span aria-hidden="true">★</span></label>
+                <label><input type="radio" name="rating" value="2" required aria-label="2 из 5"><span aria-hidden="true">★</span></label>
+                <label><input type="radio" name="rating" value="3" required aria-label="3 из 5"><span aria-hidden="true">★</span></label>
+                <label><input type="radio" name="rating" value="4" required aria-label="4 из 5"><span aria-hidden="true">★</span></label>
+                <label><input type="radio" name="rating" value="5" required aria-label="5 из 5"><span aria-hidden="true">★</span></label>
+            </fieldset>
+            <label><span>Имя <small>(необязательно)</small></span><input name="fi-sender-fullName" placeholder="Как к вам обращаться?" autocomplete="given-name" maxlength="80"></label>
+            <label><span>Отзыв</span><textarea name="fi-text-message" placeholder="Что понравилось или что стоит улучшить?" rows="3" required maxlength="2000"></textarea></label>
+            <p class="review-notice">Имя, оценка и текст отзыва будут видны всем посетителям сайта.</p>
+            <button class="auto-button" type="submit">Опубликовать отзыв</button>
             <p id="feedback-status" role="status"></p>
           </form>
         </div>
+        <section class="review-section" aria-labelledby="review-heading" hidden>
+          <div class="review-header">
+            <h3 id="review-heading">Отзывы о сайте</h3>
+            <div class="review-arrows">
+              <button type="button" aria-label="Предыдущий отзыв">←</button>
+              <button type="button" aria-label="Следующий отзыв">→</button>
+            </div>
+          </div>
+          <div class="review-rail" tabindex="0" aria-label="Отзывы посетителей"></div>
+        </section>
       </div>
 
       <div class="marquee marquee--contact" aria-hidden="true">
@@ -492,6 +512,6 @@
 <script src="studio.js?v=portfolio-photo"></script><script src="navigation.js?v=studio-nav4"></script><script type="module" src="configurator.js?v=fit-camera"></script>
 <script src="porsche-reveal.js?v=studio-headlight-continuous" defer></script>
 <script src="https://forminit.com/sdk/v1/forminit.js" defer></script>
-<script src="feedback.js?v=forminit" defer></script>
+<script src="feedback.js?v=review-rail" defer></script>
 </body>
 </html>
