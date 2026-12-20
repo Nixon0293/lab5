@@ -432,6 +432,8 @@
             <a href="https://t.me/dmittrixx" class="request-telegram">Написать в Telegram <span aria-hidden="true">↗</span></a>
           </div>
           <p class="form-note">Кнопка откроет черновик в вашей почте.</p>
+          <button type="button" class="btn btn--small" id="priceInfo" aria-expanded="false" aria-controls="priceDetails">Что входит в стоимость?</button>
+          <p id="priceDetails" class="form-note" style="display: none;">Цена автомобиля, доставка, таможенное оформление и услуги по подбору.</p>
         </form>
       </div>
     </section>
@@ -482,6 +484,7 @@
   <footer class="footer">
     <span>© 2026 Дмитрий Некрашевич</span>
     <span>Минск · Sales Manager</span>
+    <a href="../../lb11/extra.html">Лабораторные работы</a>
     <a href="#home" class="footer__up"><span class="roll">Наверх ↑</span></a>
     <p class="auto-credit"><a href="https://sketchfab.com/3d-models/porsche-carrera-gt-2003-street-1880cd019d6f4bc2a8aec8a220bd5f0c">3D-модель Pitstop 3D – Euro</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
   </footer>
@@ -493,5 +496,18 @@
 <script src="porsche-reveal.js?v=studio-headlight-continuous" defer></script>
 <script src="https://forminit.com/sdk/v1/forminit.js" defer></script>
 <script src="feedback.js?v=forminit" defer></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $("#priceInfo").click(function () {
+        $("#priceDetails").slideToggle();
+        if ($(this).attr("aria-expanded") === "false") {
+          $(this).attr("aria-expanded", "true");
+        } else {
+          $(this).attr("aria-expanded", "false");
+        }
+      });
+    });
+  </script>
 </body>
 </html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторная работа №10</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f5f5f5; margin: 20px; }
+        li { padding: 5px; }
+        input, button { margin: 5px 0; padding: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Список дел</h1>
+    <ul id="tasks">
+        <li>Сделать домашнее задание</li>
+        <li>Повторить HTML</li>
+        <li>Изучить JavaScript</li>
+    </ul>
+    <button id="change">Изменить список</button>
+
+    <h2>Форма</h2>
+    <form id="form">
+        <label for="name">Имя</label><br>
+        <input id="name" type="text"><br>
+        <label for="password">Пароль</label><br>
+        <input id="password" type="password"><br>
+        <button type="submit">Отправить</button>
+    </form>
+    <div id="result" aria-live="polite"></div>
+
+    <script>
+        $(document).ready(function () {
+            $("#change").click(function () {
+                $("h1").text("Обновлённый список дел");
+                $("#tasks").append("<li>Изучить jQuery</li>");
+                $("#tasks li:nth-child(even)").css("background-color", "gray");
+                $("#tasks li:nth-child(odd)").css("background-color", "white");
+            });
+
+            $("#name").blur(function () {
+                if ($("#name").val().trim() === "") {
+                    $("#name").css("border", "2px solid red");
+                } else {
+                    $("#name").css("border", "");
+                }
+            });
+
+            $("#form").submit(function (event) {
+                event.preventDefault();
+                $("#name").blur();
+                let name = $("#name").val().trim();
+                if (name !== "") {
+                    $("#result").text("Привет, " + name + "!");
+                } else {
+                    $("#result").text("");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
