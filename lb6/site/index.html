@@ -18,6 +18,30 @@
   <link rel="stylesheet" href="home-finish.css?v=achievement-grid4">
   <link rel="stylesheet" href="automotive.css?v=studio-headlight-smooth">
   <script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script>
+  <style>
+    .import-directions { margin-top: var(--content-gap, 12px); }
+    .import-directions > button {
+      width: 100%; min-height: 72px; display: block; font: inherit;
+      text-align: left; color: inherit; cursor: pointer;
+    }
+    .import-directions > button b,
+    .import-directions > button:hover b {
+      top: 50%; margin-top: 0; transform: translateY(-50%);
+      font-size: 24px;
+    }
+    .import-regions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--content-gap, 12px);
+      padding-top: var(--content-gap, 12px);
+    }
+    .import-region {
+      padding: 18px; border: 1px solid #c9b89940;
+      border-radius: 12px; background: #ffffff06;
+    }
+    .import-region strong { display: block; margin-bottom: 6px; }
+    .import-region small { color: #c5bfb4; font-size: .85rem; }
+  </style>
 </head>
 <body class="automotive">
   <a class="skip-link" href="#home">К содержимому</a>
@@ -164,6 +188,20 @@
           <a class="visit-action reveal" href="catalog.html#models"><svg class="visit-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20v-4l4-2 4-6h10l5 7 3 2v5h-4m-14 0h10m-14 0H3"/><circle cx="8" cy="22" r="3"/><circle cx="23" cy="22" r="3"/><path d="M10 14h12"/></svg><strong>Выбрать модель</strong><span>Фото и бюджет привоза</span><b aria-hidden="true">↗</b></a>
           <a class="visit-action reveal" href="customs.html"><svg class="visit-icon" viewBox="0 0 32 32" aria-hidden="true"><rect x="7" y="3" width="18" height="26" rx="3"/><path d="M10 12h12M12 17h1m6 0h1m-8 6h1m6 0h1"/></svg><strong>Посчитать растаможку</strong><span>Пошлина и расходы</span><b aria-hidden="true">↗</b></a>
           <a class="visit-action reveal" href="mailto:nixon0293@gmail.com"><svg class="visit-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M27 16c0 6-5 10-11 10-2 0-4 0-6-1l-6 2 1-6c-1-1-2-3-2-5C3 10 8 6 15 6s12 4 12 10Z"/><path d="M9 16h1m5 0h1m5 0h1"/></svg><strong>Обсудить подбор</strong><span>Обсудим ваш запрос</span><b aria-hidden="true">↗</b></a>
+        </div>
+        <div class="import-directions">
+          <button type="button" class="visit-action" id="importInfo" aria-controls="importDetails" aria-expanded="false">
+            <strong>Направления привоза автомобилей</strong>
+            <b aria-hidden="true">+</b>
+          </button>
+          <div id="importDetails" style="display: none;">
+            <div class="import-regions">
+              <div class="import-region"><strong>Китай</strong><small>Geely, HAVAL, BYD</small></div>
+              <div class="import-region"><strong>Южная Корея</strong><small>Hyundai, Kia, Genesis</small></div>
+              <div class="import-region"><strong>Европа</strong><small>BMW, Audi, Volkswagen</small></div>
+              <div class="import-region"><strong>США</strong><small>Ford, Chevrolet, Tesla</small></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -499,6 +537,16 @@
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script>
     $(document).ready(function () {
+      $("#importInfo").click(function () {
+        $("#importDetails").stop(true, true).slideToggle(250);
+        if ($(this).attr("aria-expanded") === "false") {
+          $(this).attr("aria-expanded", "true");
+          $(this).find("b").text("−");
+        } else {
+          $(this).attr("aria-expanded", "false");
+          $(this).find("b").text("+");
+        }
+      });
       $("#priceInfo").click(function () {
         $("#priceDetails").slideToggle();
         if ($(this).attr("aria-expanded") === "false") {
