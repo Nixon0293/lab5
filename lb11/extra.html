@@ -43,6 +43,7 @@
             </button>
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="../lb4/">ЛР №4</a></li>
                     <li class="nav-item"><a class="nav-link" href="../lb5/">ЛР №5</a></li>
                     <li class="nav-item"><a class="nav-link" href="../lb6/">ЛР №6</a></li>
                     <li class="nav-item"><a class="nav-link" href="../lb7/">ЛР №7</a></li>
@@ -60,12 +61,31 @@
         <header class="mb-4">
             <p class="text-secondary mb-2">Веб-программирование</p>
             <h1 class="page-title mb-2">Лабораторные работы</h1>
-            <p class="text-secondary mb-0">Практические работы №5–11 по HTML, CSS и JavaScript.</p>
+            <p class="text-secondary mb-0">Практические работы №4–11 по HTML, CSS и JavaScript.</p>
         </header>
 
         <div id="works" class="carousel slide feature">
             <div class="carousel-inner">
                 <div class="carousel-item active">
+                    <div class="feature-slide row align-items-center g-4 m-0">
+                        <div class="col-md-6 p-0 pe-md-4">
+                            <p class="lab-label mb-2">Лабораторная №4</p>
+                            <h2 class="mb-3">Селекторы CSS</h2>
+                            <p class="mb-4">Селекторы классов, идентификаторов и атрибутов, псевдоклассы и псевдоэлементы.</p>
+                            <a class="btn btn-light px-4" href="../lb4/">Открыть работу&nbsp; ↗</a>
+                        </div>
+                        <div class="col-md-6 d-none d-md-block p-0 ps-md-3">
+                            <div class="code-panel">
+                                <header class="px-3 py-2 small">CSS · style.css · фрагмент кода</header>
+                                <pre class="p-3"><code>.special-link::after {
+    content: " ★";
+    color: blue;
+}</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
                     <div class="feature-slide row align-items-center g-4 m-0">
                         <div class="col-md-6 p-0 pe-md-4">
                             <p class="lab-label mb-2">Лабораторная №5</p>
@@ -203,13 +223,14 @@ const list = document.querySelector('#taskList');</code></pre>
 
             <div class="feature-controls d-flex flex-wrap align-items-center justify-content-between">
                 <div class="carousel-indicators position-static m-0 justify-content-start">
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Лабораторная №5"></button>
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="1" aria-label="Лабораторная №6"></button>
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="2" aria-label="Лабораторная №7"></button>
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="3" aria-label="Лабораторная №8"></button>
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="4" aria-label="Лабораторная №9"></button>
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="5" aria-label="Лабораторная №10"></button>
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="6" aria-label="Лабораторная №11"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Лабораторная №4"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="1" aria-label="Лабораторная №5"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="2" aria-label="Лабораторная №6"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="3" aria-label="Лабораторная №7"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="4" aria-label="Лабораторная №8"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="5" aria-label="Лабораторная №9"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="6" aria-label="Лабораторная №10"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="7" aria-label="Лабораторная №11"></button>
                 </div>
                 <div class="d-flex gap-2">
                     <button class="btn btn-sm btn-outline-light" type="button" data-bs-target="#works" data-bs-slide="prev">← Назад</button>
@@ -221,6 +242,16 @@ const list = document.querySelector('#taskList');</code></pre>
         <section id="allWorks" class="mt-5">
             <h2 class="h4 mb-3">Все работы</h2>
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+                <div class="col">
+                    <article class="card work-card h-100">
+                        <div class="card-body d-flex flex-column p-3 p-lg-4">
+                            <span class="label small mb-2">ЛР №4</span>
+                            <h3 class="card-title">Селекторы CSS</h3>
+                            <p class="card-text">Селекторы классов, идентификаторов и атрибутов, псевдоклассы и псевдоэлементы.</p>
+                            <a class="stretched-link text-decoration-none mt-auto fw-semibold small" href="../lb4/">Открыть работу ↗</a>
+                        </div>
+                    </article>
+                </div>
                 <div class="col">
                     <article class="card work-card h-100">
                         <div class="card-body d-flex flex-column p-3 p-lg-4">
