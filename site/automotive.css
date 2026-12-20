@@ -996,6 +996,15 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 .automotive .auto-studio .gt-details,
 .automotive .auto-studio .auto-controls,
 .automotive #paint-contact { position: relative; z-index: 1; }
+.automotive .auto-config-layout.auto-studio::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: clamp(200px, 38%, 340px);
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(to bottom, #14141200, #14141212 24%, #14141255 60%, #14141299);
+}
 .automotive .auto-studio .auto-controls {
   margin-top: clamp(245px, 36vw, 490px);
   pointer-events: none;
