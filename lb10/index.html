@@ -37,6 +37,7 @@
                 $("#tasks").append("<li>Изучить jQuery</li>");
                 $("#tasks li:nth-child(even)").css("background-color", "gray");
                 $("#tasks li:nth-child(odd)").css("background-color", "white");
+                $("#change").prop("disabled", true);
             });
 
             $("#name").blur(function () {
