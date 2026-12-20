@@ -35,7 +35,7 @@
     </style>
 </head>
 <body>
-    <nav class="navbar navbar-dark navbar-expand-lg py-3">
+    <nav class="navbar navbar-dark navbar-expand-xl py-3">
         <div class="container">
             <a class="navbar-brand" href="extra.html">Дмитрий Некрашевич</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Открыть меню">
@@ -43,6 +43,8 @@
             </button>
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="../lb1/">ЛР №1</a></li>
+                    <li class="nav-item"><a class="nav-link" href="../lb2-3/">ЛР №2–3</a></li>
                     <li class="nav-item"><a class="nav-link" href="../lb4/">ЛР №4</a></li>
                     <li class="nav-item"><a class="nav-link" href="../lb5/">ЛР №5</a></li>
                     <li class="nav-item"><a class="nav-link" href="../lb6/">ЛР №6</a></li>
@@ -61,12 +63,51 @@
         <header class="mb-4">
             <p class="text-secondary mb-2">Веб-программирование</p>
             <h1 class="page-title mb-2">Лабораторные работы</h1>
-            <p class="text-secondary mb-0">Практические работы №4–11 по HTML, CSS и JavaScript.</p>
+            <p class="text-secondary mb-0">Практические работы №1–11 по HTML, CSS и JavaScript.</p>
         </header>
 
         <div id="works" class="carousel slide feature">
             <div class="carousel-inner">
                 <div class="carousel-item active">
+                    <div class="feature-slide row align-items-center g-4 m-0">
+                        <div class="col-md-6 p-0 pe-md-4">
+                            <p class="lab-label mb-2">Лабораторная №1</p>
+                            <h2 class="mb-3">Основы HTML</h2>
+                            <p class="mb-4">Страница о Волковыске: заголовки, списки, текст, ссылки и изображения.</p>
+                            <a class="btn btn-light px-4" href="../lb1/">Открыть работу&nbsp; ↗</a>
+                        </div>
+                        <div class="col-md-6 d-none d-md-block p-0 ps-md-3">
+                            <div class="code-panel">
+                                <header class="px-3 py-2 small">HTML · index.html · фрагмент кода</header>
+                                <pre class="p-3"><code>&lt;h1&gt;Волковыск — мой город&lt;/h1&gt;
+&lt;p&gt;&lt;strong&gt;Добро пожаловать на страницу
+о Волковыске!&lt;/strong&gt;&lt;/p&gt;
+&lt;hr&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
+                    <div class="feature-slide row align-items-center g-4 m-0">
+                        <div class="col-md-6 p-0 pe-md-4">
+                            <p class="lab-label mb-2">Лабораторная №2–3</p>
+                            <h2 class="mb-3">Вёрстка таблицами и DIV</h2>
+                            <p class="mb-4">Два способа вёрстки страницы с моделями Porsche: таблицы и блоки DIV.</p>
+                            <a class="btn btn-light px-4" href="../lb2-3/">Открыть работу&nbsp; ↗</a>
+                        </div>
+                        <div class="col-md-6 d-none d-md-block p-0 ps-md-3">
+                            <div class="code-panel">
+                                <header class="px-3 py-2 small">HTML · index.html · фрагмент кода</header>
+                                <pre class="p-3"><code>&lt;table&gt;
+    &lt;tr&gt;
+        &lt;td colspan="3"&gt;Porsche&lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-item">
                     <div class="feature-slide row align-items-center g-4 m-0">
                         <div class="col-md-6 p-0 pe-md-4">
                             <p class="lab-label mb-2">Лабораторная №4</p>
@@ -130,7 +171,7 @@
                         <div class="col-md-6 p-0 pe-md-4">
                             <p class="lab-label mb-2">Лабораторная №7</p>
                             <h2 class="mb-3">JavaScript</h2>
-                            <p class="mb-4">Основы JavaScript и простые скрипты (вариант 6).</p>
+                            <p class="mb-4">Основы JavaScript и простые скрипты.</p>
                             <a class="btn btn-light px-4" href="../lb7/">Открыть работу&nbsp; ↗</a>
                         </div>
                         <div class="col-md-6 d-none d-md-block p-0 ps-md-3">
@@ -223,14 +264,16 @@ const list = document.querySelector('#taskList');</code></pre>
 
             <div class="feature-controls d-flex flex-wrap align-items-center justify-content-between">
                 <div class="carousel-indicators position-static m-0 justify-content-start">
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Лабораторная №4"></button>
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="1" aria-label="Лабораторная №5"></button>
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="2" aria-label="Лабораторная №6"></button>
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="3" aria-label="Лабораторная №7"></button>
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="4" aria-label="Лабораторная №8"></button>
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="5" aria-label="Лабораторная №9"></button>
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="6" aria-label="Лабораторная №10"></button>
-                    <button type="button" data-bs-target="#works" data-bs-slide-to="7" aria-label="Лабораторная №11"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Лабораторная №1"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="1" aria-label="Лабораторная №2–3"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="2" aria-label="Лабораторная №4"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="3" aria-label="Лабораторная №5"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="4" aria-label="Лабораторная №6"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="5" aria-label="Лабораторная №7"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="6" aria-label="Лабораторная №8"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="7" aria-label="Лабораторная №9"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="8" aria-label="Лабораторная №10"></button>
+                    <button type="button" data-bs-target="#works" data-bs-slide-to="9" aria-label="Лабораторная №11"></button>
                 </div>
                 <div class="d-flex gap-2">
                     <button class="btn btn-sm btn-outline-light" type="button" data-bs-target="#works" data-bs-slide="prev">← Назад</button>
@@ -242,6 +285,26 @@ const list = document.querySelector('#taskList');</code></pre>
         <section id="allWorks" class="mt-5">
             <h2 class="h4 mb-3">Все работы</h2>
             <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3">
+                <div class="col">
+                    <article class="card work-card h-100">
+                        <div class="card-body d-flex flex-column p-3 p-lg-4">
+                            <span class="label small mb-2">ЛР №1</span>
+                            <h3 class="card-title">Основы HTML</h3>
+                            <p class="card-text">Страница о Волковыске: заголовки, списки, текст, ссылки и изображения.</p>
+                            <a class="stretched-link text-decoration-none mt-auto fw-semibold small" href="../lb1/">Открыть работу ↗</a>
+                        </div>
+                    </article>
+                </div>
+                <div class="col">
+                    <article class="card work-card h-100">
+                        <div class="card-body d-flex flex-column p-3 p-lg-4">
+                            <span class="label small mb-2">ЛР №2–3</span>
+                            <h3 class="card-title">Вёрстка таблицами и DIV</h3>
+                            <p class="card-text">Два способа вёрстки страницы с моделями Porsche: таблицы и блоки DIV.</p>
+                            <a class="stretched-link text-decoration-none mt-auto fw-semibold small" href="../lb2-3/">Открыть работу ↗</a>
+                        </div>
+                    </article>
+                </div>
                 <div class="col">
                     <article class="card work-card h-100">
                         <div class="card-body d-flex flex-column p-3 p-lg-4">
@@ -277,7 +340,7 @@ const list = document.querySelector('#taskList');</code></pre>
                         <div class="card-body d-flex flex-column p-3 p-lg-4">
                             <span class="label small mb-2">ЛР №7</span>
                             <h3 class="card-title">JavaScript</h3>
-                            <p class="card-text">Основы JavaScript и простые скрипты (вариант 6).</p>
+                            <p class="card-text">Основы JavaScript и простые скрипты.</p>
                             <a class="stretched-link text-decoration-none mt-auto fw-semibold small" href="../lb7/">Открыть работу ↗</a>
                         </div>
                     </article>

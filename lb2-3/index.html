@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторная работа №2–3 — Porsche</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f3f3f3; margin: 20px; color: #222; }
+        main { max-width: 1000px; margin: auto; }
+        nav a { margin-right: 20px; color: #9c1824; }
+        .table-scroll { overflow-x: auto; }
+        table { width: 100%; min-width: 540px; border-collapse: collapse; table-layout: fixed; }
+        td { border: 1px solid #ccc; padding: 15px; text-align: center; background: white; }
+        .header, .footer { background: #222; color: white; text-align: center; padding: 14px; }
+        .header h3 { margin: 0; }
+        img { width: 100%; height: 170px; object-fit: contain; }
+        .cards { display: flex; flex-wrap: wrap; }
+        .card { flex: 1 1 220px; background: white; border: 1px solid #ccc; padding: 15px; text-align: center; }
+        h2 { margin-top: 35px; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Модельный ряд Porsche</h1>
+        <nav>
+            <a href="#table">Вёрстка таблицами</a>
+            <a href="#div">Вёрстка DIV</a>
+        </nav>
+
+        <h2 id="table">Лабораторная №2 — Вёрстка таблицами</h2>
+        <div class="table-scroll">
+            <table>
+                <tr>
+                    <td colspan="3" class="header"><h3>Porsche</h3></td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="911.webp" alt="Porsche 911">
+                        <h3>Porsche 911</h3>
+                        <p>Спортивное купе</p>
+                    </td>
+                    <td>
+                        <img src="cayenne.webp" alt="Porsche Cayenne">
+                        <h3>Porsche Cayenne</h3>
+                        <p>Спортивный кроссовер</p>
+                    </td>
+                    <td>
+                        <img src="taycan.webp" alt="Porsche Taycan">
+                        <h3>Porsche Taycan</h3>
+                        <p>Электрический автомобиль</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="3" class="footer">Модельный ряд Porsche</td>
+                </tr>
+            </table>
+        </div>
+
+        <h2 id="div">Лабораторная №3 — Вёрстка DIV</h2>
+        <div class="header"><h3>Porsche</h3></div>
+        <div class="cards">
+            <div class="card">
+                <img src="911.webp" alt="Porsche 911">
+                <h3>Porsche 911</h3>
+                <p>Спортивное купе</p>
+            </div>
+            <div class="card">
+                <img src="cayenne.webp" alt="Porsche Cayenne">
+                <h3>Porsche Cayenne</h3>
+                <p>Спортивный кроссовер</p>
+            </div>
+            <div class="card">
+                <img src="taycan.webp" alt="Porsche Taycan">
+                <h3>Porsche Taycan</h3>
+                <p>Электрический автомобиль</p>
+            </div>
+        </div>
+        <div class="footer">Модельный ряд Porsche</div>
+    </main>
+</body>
+</html>
