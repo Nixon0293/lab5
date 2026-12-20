@@ -999,9 +999,9 @@ body.automotive { --portfolio-surface: #141512; --portfolio-accent: #c9b899; }
 .automotive .auto-studio .auto-controls {
   margin-top: clamp(245px, 36vw, 490px);
   pointer-events: none;
-  background: linear-gradient(transparent, #14141299);
+  background: transparent;
 }
 .automotive .auto-studio .gt-details { pointer-events: none; text-shadow: 0 1px 5px #000; }
 .automotive .auto-controls :is(label, button) { pointer-events: auto; }
-.automotive .auto-controls legend { text-shadow: 0 1px 4px #000; }
+.automotive .auto-controls legend { background: #191917e6; border-radius: 12px; padding: 3px 9px; color: #f5efe6; }
 .automotive .auto-controls .auto-angles button { background-color: #191917e6; }

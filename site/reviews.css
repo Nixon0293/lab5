@@ -87,18 +87,16 @@
   width: 100%;
 }
 .automotive #contact .contact-link { min-width: 0; overflow-wrap: anywhere; }
-.automotive #contact #feedback-form { width: 100%; max-width: none; box-sizing: border-box; }
-@media (min-width: 960px) {
-  #contact #feedback-form {
-    display: grid;
-    grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
-    column-gap: 28px;
-    align-items: start;
-  }
-  #feedback-form > * { grid-column: 1 / -1; }
-  #feedback-form > .rating { grid-column: 1; }
-  #feedback-form > label:first-of-type { grid-column: 2; }
+.automotive #contact #feedback-form {
+  width: 100%;
+  max-width: 680px;
+  justify-self: center;
+  box-sizing: border-box;
+  padding: clamp(16px, 3vw, 32px);
+  grid-template-columns: minmax(0, 1fr);
 }
+#feedback-form :is(h3, .review-notice, #feedback-status) { text-align: center; }
+#feedback-form .auto-button { justify-self: center; }
 @media (max-width: 959px) {
   .automotive #contact .contact-links { grid-template-columns: minmax(0, 1fr); }
 }
